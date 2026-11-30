@@ -25,14 +25,14 @@ function loadChunk(i){
   chunkNav();
   $('#citation').textContent=`${c.cite} · ${p.status}`;
   $('#title').textContent=p.title;
-  const bookOne=p.cite.startsWith('Aeneid 1.');
+  const bookOne=(p.cite.startsWith('Aeneid 1.')||Boolean(p.source));
   $('#instruction').textContent=bookOne
     ? 'Clear each difficult expression, identify its transformation, and only then read the whole sense unit.'
     : 'Follow one complete idea: notice the Latin, rebuild the ordinary meaning, and only then name the transformation.';
   const pathLabels=bookOne?['1 Unmask','2 Classify','3 Read whole']:['1 Notice','2 Rebuild','3 Name it'];
   document.querySelectorAll('#learningPath span').forEach((s,n)=>s.textContent=pathLabels[n]);
   const firstLine=Number(p.cite.match(/Aeneid \d+\.(\d+)/)[1]);
-  $('#passage').innerHTML=c.lines.map(n=>`<span class="line"><span class="line-number">${firstLine+n}</span><span>${p.lines[n]}</span></span>`).join('');
+  $('#passage').innerHTML=p.source ? `<a href="${p.source}" target="_blank" rel="noopener noreferrer">Open Aeneid Clean Copy</a> — read lines ${c.cite} alongside these questions.` : c.lines.map(n=>`<span class="line"><span class="line-number">${firstLine+n}</span><span>${p.lines[n]}</span></span>`).join('');
   render();
 }
 
@@ -45,7 +45,7 @@ function render(){
     $('#again').onclick=()=>loadChunk(chunkIndex);
     return;
   }
-  const x=questions[q],stage=x.stage||1,bookOne=p.cite.startsWith('Aeneid 1.');
+  const x=questions[q],stage=x.stage||1,bookOne=(p.cite.startsWith('Aeneid 1.')||Boolean(p.source));
   const stageNames=bookOne
     ? {1:'Unmask the obstacle',2:'Classify the transformation',3:'Read the whole idea'}
     : {1:'Notice and unmask',2:'Rebuild the idea',3:'Name the transformation'};
