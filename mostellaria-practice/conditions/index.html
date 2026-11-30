@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latin Conditions | Mostellāria</title>
+<style>
+:root { font: 100% system-ui,sans-serif; color: #1b2838; background: #f5f6f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 760px; margin: auto; padding: 28px 18px 60px; }
+a { color: #274e78; }
+h1 { font: bold clamp(2rem,6vw,3.5rem) Georgia,serif; margin-bottom: 8px; }
+section { background: white; border: 1px solid #d8e0e9; border-radius: 16px; padding: clamp(18px,5vw,32px); margin-top: 20px; }
+blockquote { margin: 16px 0; border-left: 4px solid #315e8d; padding-left: 14px; font: 1.3rem/1.5 Georgia,serif; }
+p { line-height: 1.5; }
+#meaning { color: #526274; }
+.controls { display: grid; gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+label { display: grid; gap: 5px; font-weight: 650; }
+input, select, button { font: inherit; padding: 9px; border-radius: 7px; border: 1px solid #7188a1; }
+input, select { width: 100%; color: #1b2838; background: white; }
+select { appearance: none; padding-right: 28px; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%231b2838' stroke-width='1.5'/%3E%3C/svg%3E") right 8px center no-repeat; }
+button { background: #244d77; color: white; cursor: pointer; }
+:focus-visible { outline: 3px solid #925015; outline-offset: 3px; }
+[hidden] { display: none !important; }
+@media (max-width: 420px) { .controls { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body><main>
+<a href="../" lang="la">Mostellāria</a>
+<h1>Latin Conditions</h1>
+<p>Choose the two verb forms that fit the English meaning. Then type the condition label.</p>
+<details><summary>Condition labels</summary><p>indicative present · indicative past · indicative future · should/would · were/would · had/would have · mixed conditions</p></details>
+<section aria-label="Conditions practice">
+<p id="progress"></p>
+<form id="exercise">
+<blockquote id="sentence" lang="la" tabindex="-1"></blockquote>
+<p id="meaning"></p>
+<div class="controls">
+<label>First blank<select id="first" lang="la" required></select></label>
+<label>Second blank<select id="second" lang="la" required></select></label>
+</div>
+<p><label>Condition label<input id="description" type="text" autocomplete="off" spellcheck="false" required></label></p>
+<p id="feedback" role="status"></p>
+<button id="check" type="submit">Check answer</button>
+<button id="next" type="button" hidden>Next sentence</button>
+</form>
+<div id="results" hidden>
+<h2 id="summary" tabindex="-1"></h2>
+<button id="restart" type="button">Practice again</button>
+</div>
+<noscript>Enable JavaScript to use this activity.</noscript>
+</section>
+<p>Sentences are drawn from or modeled on Acts I and II of Rachel Beth Cunning’s <cite>Mostellāria: An Adapted Latin Play</cite>.</p>
+</main>
+<script>
+const sentences = [
+  [
+    "Actus I, scaena I",
+    "Sī cēna bene ___ (oleō), Caepiō bene ___ (coquō).",
+    "If the dinner smells good, Caepio cooks well.",
+    [
+      "olet",
+      "oleat",
+      "olēbit"
+    ],
+    [
+      "coquit",
+      "coquat",
+      "coquet"
+    ],
+    "indicative present",
+    "Present indicative + present indicative."
+  ],
+  [
+    "Actus I, scaena II",
+    "Sī Lurcō pecūniam in Buccōnem ___ (pōnō), Buccō Flōram ___ (emō).",
+    "If Lurco lent Bucco money, Bucco bought Flora.",
+    [
+      "posuit",
+      "posuisset",
+      "pōnet"
+    ],
+    [
+      "ēmit",
+      "ēmisset",
+      "emet"
+    ],
+    "indicative past",
+    "Perfect indicative + perfect indicative."
+  ],
+  [
+    "Actus I, scaena I",
+    "Sī Prīscus nōn mox ___ (reveniō) ex Aegyptō, Buccō et Prīscus pecūniam mox nōn ___ (habeō)!",
+    "If Priscus does not return soon, Bucco and Priscus will soon have no money.",
+    [
+      "reveniet",
+      "reveniat",
+      "revenīret"
+    ],
+    [
+      "habēbunt",
+      "habeant",
+      "habērent"
+    ],
+    "indicative future",
+    "Future indicative + future indicative."
+  ],
+  [
+    "Actus II, scaena I",
+    "Sī Buccō clāvem Āfrō ___ (dō), Āfer portam ___ (claudō).",
+    "If Bucco should give Afer the key, Afer would lock the door.",
+    [
+      "det",
+      "dabit",
+      "daret"
+    ],
+    [
+      "claudat",
+      "claudet",
+      "clauderet"
+    ],
+    "should/would",
+    "Present subjunctive + present subjunctive. The possibility lies in the future."
+  ],
+  [
+    "Actus I, scaena II",
+    "Quid pater meus Prīscus dē hōc ___ (dīcō) sī ___ (sciō) omnia?",
+    "What would my father Priscus say about this if he knew everything?",
+    [
+      "dīceret",
+      "dīcat",
+      "dīxisset"
+    ],
+    [
+      "scīret",
+      "sciat",
+      "scīvisset"
+    ],
+    "were/would",
+    "Imperfect subjunctive + imperfect subjunctive. The result comes first in this sentence."
+  ],
+  [
+    "Actus I, scaena II",
+    "Sī Buccō Flōram nōn ___ (emō), Lurcō pecūniam in eum nōn ___ (pōnō).",
+    "If Bucco had not bought Flora, Lurco would not have lent him money.",
+    [
+      "ēmisset",
+      "emeret",
+      "ēmit"
+    ],
+    [
+      "posuisset",
+      "pōneret",
+      "posuit"
+    ],
+    "had/would have",
+    "Pluperfect subjunctive + pluperfect subjunctive."
+  ],
+  [
+    "Actus II, scaena I",
+    "Sī Prīscus ex Aegyptō nōn ___ (reveniō), Buccō nunc nōn ___ (timeō).",
+    "If Priscus had not returned from Egypt, Bucco would not be afraid now.",
+    [
+      "revēnisset",
+      "revenīret",
+      "revēnit"
+    ],
+    [
+      "timēret",
+      "timuisset",
+      "timet"
+    ],
+    "mixed conditions",
+    "Pluperfect subjunctive + imperfect subjunctive. A past condition has a present result."
+  ],
+  [
+    "Actus II, scaena II",
+    "Sī Prīscus portam manū nōn ___ (tangō), portam nōn ___ (pellō).",
+    "If Priscus had not touched the door with his hand, he would not have knocked on it.",
+    [
+      "tetigisset",
+      "tangeret",
+      "tetigit"
+    ],
+    [
+      "pepulisset",
+      "pelleret",
+      "pepulit"
+    ],
+    "had/would have",
+    "Pluperfect subjunctive + pluperfect subjunctive."
+  ],
+  [
+    "Actus II, scaena I",
+    "Nōn ___ (timeō) sī Prīscus nōn ___ (intrō) vīllam.",
+    "You will not be afraid if Priscus does not enter the house.",
+    [
+      "timēbis",
+      "timeās",
+      "timērēs"
+    ],
+    [
+      "intrābit",
+      "intret",
+      "intrāret"
+    ],
+    "indicative future",
+    "Future indicative + future indicative. The result comes first."
+  ],
+  [
+    "Actus I, scaena IV",
+    "Sī tū mē ___ (amō), cūr ego lībera nōn ___ (sum) sīcut Flōra?",
+    "If you love me, why am I not free like Flora?",
+    [
+      "amās",
+      "amēs",
+      "amābās"
+    ],
+    [
+      "sum",
+      "sim",
+      "eram"
+    ],
+    "indicative present",
+    "Present indicative + present indicative."
+  ]
+];
+const el = id => document.getElementById(id);
+let round;
+let index;
+let matchedForms;
+let matchedLabels;
+let checked;
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function fillMenu(id, choices) {
+  const menu = el(id);
+  menu.replaceChildren(new Option("Ēlige", ""));
+  for (const form of shuffled(choices)) menu.add(new Option(form, form));
+  menu.disabled = false;
+}
+
+function showSentence(focus) {
+  const [, latin, english, first, second] = round[index];
+  el("progress").textContent = "Sentence " + (index + 1) + " / " + round.length;
+  el("sentence").textContent = latin;
+  el("meaning").textContent = english;
+  fillMenu("first", first);
+  fillMenu("second", second);
+  el("description").value = "";
+  el("description").readOnly = false;
+  el("feedback").textContent = "";
+  el("check").hidden = false;
+  el("next").hidden = true;
+  el("next").textContent = index === round.length - 1 ? "See results" : "Next sentence";
+  checked = false;
+  if (focus) el("sentence").focus();
+}
+
+function start(focus) {
+  round = shuffled(sentences);
+  index = matchedForms = matchedLabels = 0;
+  el("exercise").hidden = false;
+  el("results").hidden = true;
+  showSentence(focus);
+}
+
+function normalize(label) {
+  return label.toLowerCase().replace(/[^a-z]+/g, " ").trim().replace(/^mixed condition$/, "mixed conditions");
+}
+
+el("exercise").addEventListener("submit", event => {
+  event.preventDefault();
+  if (checked) return;
+  checked = true;
+  const [scene, , , first, second, label, explanation] = round[index];
+  const firstRight = el("first").value === first[0];
+  const secondRight = el("second").value === second[0];
+  const labelRight = normalize(el("description").value) === normalize(label);
+  matchedForms += Number(firstRight) + Number(secondRight);
+  matchedLabels += Number(labelRight);
+  el("feedback").textContent = "First blank: " + first[0] + (firstRight ? " ✓" : "") +
+    ". Second blank: " + second[0] + (secondRight ? " ✓" : "") +
+    ". Condition: " + label + (labelRight ? " ✓" : "") +
+    ". " + explanation + " (" + scene + ")";
+  el("first").disabled = el("second").disabled = el("description").readOnly = true;
+  el("check").hidden = true;
+  el("next").hidden = false;
+  el("next").focus();
+});
+
+el("next").addEventListener("click", () => {
+  if (!checked) return;
+  index++;
+  if (index < round.length) {
+    showSentence(true);
+    return;
+  }
+  el("exercise").hidden = true;
+  el("results").hidden = false;
+  el("progress").textContent = "Practice complete";
+  el("summary").textContent = "Verb forms: " + matchedForms + " / " + (round.length * 2) +
+    " · Condition labels: " + matchedLabels + " / " + round.length;
+  el("summary").focus();
+});
+
+el("restart").addEventListener("click", () => start(true));
+start(false);
+</script>
+</body>
+</html>
