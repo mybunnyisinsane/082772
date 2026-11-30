@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="la">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -29,6 +29,10 @@ button:disabled { opacity: .6; cursor: default; }
 #again { margin-top: 10px; }
 footer { margin-top: 20px; line-height: 1.5; color: #526274; font-size: .9rem; }
 [hidden] { display: none !important; }
+.mode { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.mode button[aria-pressed="false"] { background: white; color: #244d77; }
+blockquote { white-space: pre-line; }
+@media (max-width: 420px) { .answers { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -38,9 +42,13 @@ footer { margin-top: 20px; line-height: 1.5; color: #526274; font-size: .9rem; }
 <h1 lang="la">Mostellāria</h1>
 <p lang="la">Actūs I et II</p>
 </header>
-<section aria-label="Speaker matching">
+<nav class="mode" aria-label="Exercitātiōnēs">
+<button id="people" type="button" aria-pressed="true">Persōnae</button>
+<button id="themes" type="button" aria-pressed="false">Themata</button>
+</nav>
+<section aria-label="Exercitātiō">
 <div class="status"><span id="position"></span><span id="score"></span></div>
-<progress id="progress" aria-label="Questions answered" max="10" value="0"></progress>
+<progress id="progress" aria-label="Respōnsa data" max="10" value="0"></progress>
 <form id="practice">
 <blockquote id="quote" lang="la" tabindex="-1"></blockquote>
 <fieldset id="choices">
@@ -48,17 +56,17 @@ footer { margin-top: 20px; line-height: 1.5; color: #526274; font-size: .9rem; }
 <div class="answers" id="answers" lang="la"></div>
 </fieldset>
 <p id="feedback" role="status"></p>
-<button id="check" type="submit">Check answer</button>
-<button id="next" type="button" hidden>Next quotation</button>
+<button id="check" type="submit">Confer respōnsum</button>
+<button id="next" type="button" hidden>Proxima verba</button>
 </form>
 <div id="results" hidden>
-<h2 tabindex="-1" id="resultTitle">Practice complete</h2>
+<h2 tabindex="-1" id="resultTitle">Exercitātiō exācta</h2>
 <p id="summary"></p>
-<button id="again" type="button">Shuffle and try again</button>
+<button id="again" type="button">Iterum temptā</button>
 </div>
-<noscript>Enable JavaScript to use this activity.</noscript>
+<noscript>Sine JavaScript haec exercitātiō nōn adhibērī potest.</noscript>
 </section>
-<footer>Quotations from Rachel Beth Cunning’s <cite>Mostellāria: An Adapted Latin Play</cite>.</footer>
+<footer>Verba ex librō Rachelis Beth Cunning <cite>Mostellāria: An Adapted Latin Play</cite>.</footer>
 </main>
 <script>
 const questions = [
@@ -123,26 +131,76 @@ const questions = [
     "Ego amō Buccōnem"
   ]
 ];
+const themeQuestions = [
+  [
+    "CAEPIŌ capit caepam, et iacit caepam ad ĀFRUM, sed eum caepā nōn pellit.",
+    "Rīsus ex gestibus et mōtibus",
+    "I.I · p. 6",
+    "iacit caepam … nōn pellit"
+  ],
+  [
+    "Quia Buccō mē amat et mē ēmit, ego iam sum lībera!\nSī tū mē amās, cūr ego lībera nōn sum sīcut Flōra?",
+    "Servitūs et lībertās",
+    "I.III · p. 15 / I.IV · p. 22",
+    "iam sum lībera … lībera nōn sum"
+  ],
+  [
+    "Prīscus putābit hominēs in hāc vīllā nōn habitāre!",
+    "Dolī",
+    "II.I · p. 29",
+    "Prīscus putābit"
+  ],
+  [
+    "Mel meum, quō ambulāmus?\nHercle, pater tuus Prīscus revēnit!",
+    "Errātiō et reditus domum",
+    "I.IV · p. 20 / II.I · p. 25",
+    "quō ambulāmus … revēnit"
+  ],
+  [
+    "Nōn necesse est tibi amāre Buccōnem.\nMultī virī mē amant, sed ego multōs virōs nōn amō. Ego amō Buccōnem.",
+    "Amor et potestās",
+    "I.III · pp. 15–16",
+    "nōn necesse est … ego amō Buccōnem"
+  ],
+  [
+    "BUCCŌ in vīllā portam pepulit.\nUmbra portam pepulit!",
+    "Īrōnīa scaenica",
+    "II.II · p. 36",
+    "Buccō … umbra"
+  ],
+  [
+    "Tū quidem pessimus servus es!\nSī rēctē dīcis, ego nōn sum servus pessimus, sed optimus!",
+    "Servī bonī et malī",
+    "I.I · pp. 7–8",
+    "pessimus … optimus"
+  ]
+];
+const themeBank = ["Amor et potestās", "Īrōnīa scaenica", "Errātiō et reditus domum", "Servī bonī et malī", "Rīsus ex gestibus et mōtibus", "Dolī", "Servitūs et lībertās"];
 const speakers = ["Āfer", "Buccō", "Caepiō", "Calidus", "Prīscus", "Scapha", "Flōra", "Macula"];
 const el = id => document.getElementById(id);
 let round;
 let index;
 let correct;
 let answered;
+let themeMode = false;
 
-for (const speaker of speakers) {
-  const label = document.createElement("label");
-  const input = document.createElement("input");
-  input.type = "radio";
-  input.name = "speaker";
-  input.value = speaker;
-  label.append(input, speaker);
-  el("answers").append(label);
+function makeBank() {
+  el("answers").replaceChildren();
+  const bank = themeMode ? themeBank : speakers;
+  for (const option of bank) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "answer";
+    input.value = option;
+    label.append(input, option);
+    el("answers").append(label);
+  }
 }
 
 function updateProgress() {
-  el("position").textContent = "Quotation " + (index + 1) + " of " + round.length;
-  el("score").textContent = correct + " correct";
+  el("position").textContent = "Quaestiō " + (index + 1) + " / " + round.length;
+  el("score").textContent = "Rēctē: " + correct;
   el("progress").value = index + Number(answered);
 }
 
@@ -151,16 +209,19 @@ function showQuestion(focus) {
   el("practice").reset();
   el("choices").disabled = false;
   el("feedback").textContent = "";
-  el("quote").textContent = "“" + round[index][0] + "”";
+  el("quote").textContent = round[index][0].split("\n").map(line => "“" + line + "”").join("\n");
   el("check").hidden = false;
   el("next").hidden = true;
-  el("next").textContent = index === round.length - 1 ? "See results" : "Next quotation";
+  el("next").textContent = index === round.length - 1 ? "Vidē exitum" : "Proxima verba";
   updateProgress();
   if (focus) el("quote").focus();
 }
 
 function start(shuffle) {
-  round = [...questions];
+  round = [...(themeMode ? themeQuestions : questions)];
+  el("progress").max = round.length;
+  el("choices").querySelector("legend").textContent = themeMode ? "Quod thema agnōscis?" : "Quis hoc dīcit?";
+  makeBank();
   if (shuffle) {
     for (let i = round.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -177,21 +238,21 @@ function start(shuffle) {
 el("practice").addEventListener("submit", event => {
   event.preventDefault();
   if (answered) return;
-  const choice = new FormData(el("practice")).get("speaker");
+  const choice = new FormData(el("practice")).get("answer");
   if (!choice) {
-    el("feedback").textContent = "Choose a speaker first.";
+    el("feedback").textContent = "Prīmum respōnsum ēlige.";
     el("answers").querySelector("input").focus();
     return;
   }
-  const [, speaker, passage, clue] = round[index];
-  const isCorrect = choice === speaker;
+  const [, answer, passage, clue] = round[index];
+  const isCorrect = choice === answer;
   correct += Number(isCorrect);
   answered = true;
   const latin = document.createElement("em");
   latin.lang = "la";
   latin.textContent = clue;
   el("feedback").replaceChildren(
-    (isCorrect ? "Correct. " : "The speaker is ") + speaker + ". Look for ",
+    (isCorrect ? "Rēctē! " : "Respōnsum: ") + answer + ". Verba textūs: ",
     latin,
     " (" + passage + ")."
   );
@@ -209,14 +270,25 @@ el("next").addEventListener("click", () => {
     showQuestion(true);
     return;
   }
-  el("position").textContent = round.length + " quotations answered";
+  el("position").textContent = "Quaestiōnēs: " + round.length;
   el("practice").hidden = true;
   el("results").hidden = false;
-  el("summary").textContent = "You matched " + correct + " of " + round.length + " quotations.";
+  el("summary").textContent = "Respōnsa rēcta: " + correct + " / " + round.length;
   el("resultTitle").focus();
 });
 
 el("again").addEventListener("click", () => start(true));
+function selectActivity(useThemes) {
+  if (useThemes === themeMode) return;
+  themeMode = useThemes;
+  el("people").setAttribute("aria-pressed", String(!themeMode));
+  el("themes").setAttribute("aria-pressed", String(themeMode));
+  start(themeMode);
+  el("quote").focus();
+}
+
+el("people").addEventListener("click", () => selectActivity(false));
+el("themes").addEventListener("click", () => selectActivity(true));
 start(false);
 </script>
 </body>
