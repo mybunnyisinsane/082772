@@ -28,6 +28,13 @@ button { background: #244d77; color: white; cursor: pointer; }
 #label-bank { margin: 8px 0 5px; }
 .label-bank { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .label-bank li { background: #edf3f9; border-radius: 5px; padding: 4px 8px; }
+#feedback:empty { display: none; }
+#feedback { margin: 18px 0; }
+#feedback h2 { font-size: 1.2rem; margin: 0 0 8px; }
+.answer-results { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.answer-results li { border-left: 4px solid; border-radius: 6px; padding: 8px 12px; line-height: 1.5; }
+.answer-correct { background: #e8f5ec; color: #164d2b; }
+.answer-incorrect { background: #fceceb; color: #811f24; }
 </style>
 </head>
 <body><main>
@@ -57,7 +64,7 @@ button { background: #244d77; color: white; cursor: pointer; }
 <li>mixed conditions</li>
 </ul>
 </div>
-<p id="feedback" role="status"></p>
+<div id="feedback" role="status" aria-atomic="true"></div>
 <button id="check" type="submit">Check answer</button>
 <button id="next" type="button" hidden>Next sentence</button>
 </form>
@@ -287,6 +294,27 @@ function normalize(label) {
   return label.toLowerCase().replace(/[^a-z]+/g, " ").trim().replace(/^mixed condition$/, "mixed conditions");
 }
 
+function showFeedback(results, explanation, scene) {
+  const heading = document.createElement("h2");
+  const correct = results.filter(([, , isCorrect]) => isCorrect).length;
+  heading.textContent = correct === results.length ? "All correct!" : correct + " of " + results.length + " correct";
+
+  const list = document.createElement("ul");
+  list.className = "answer-results";
+  for (const [name, answer, isCorrect] of results) {
+    const item = document.createElement("li");
+    item.className = isCorrect ? "answer-correct" : "answer-incorrect";
+    const status = document.createElement("strong");
+    status.textContent = isCorrect ? "Correct" : "Incorrect";
+    item.append(status, " · " + name + (isCorrect ? " — " : " · Correct answer: ") + answer);
+    list.append(item);
+  }
+
+  const note = document.createElement("p");
+  note.textContent = explanation + " (" + scene + ")";
+  el("feedback").replaceChildren(heading, list, note);
+}
+
 el("exercise").addEventListener("submit", event => {
   event.preventDefault();
   if (checked) return;
@@ -298,10 +326,11 @@ el("exercise").addEventListener("submit", event => {
   matchedAnalyses += Number(firstRight) + Number(secondRight);
   matchedLabels += Number(labelRight);
   el("meaning").hidden = false;
-  el("feedback").textContent = verbs[0] + " — " + expected[0] + (firstRight ? " ✓" : "") +
-    ". " + verbs[1] + " — " + expected[1] + (secondRight ? " ✓" : "") +
-    ". Condition: " + label + (labelRight ? " ✓" : "") +
-    ". " + explanation + " (" + scene + ")";
+  showFeedback([
+    [verbs[0], expected[0], firstRight],
+    [verbs[1], expected[1], secondRight],
+    ["Condition label", label, labelRight]
+  ], explanation, scene);
   el("first").disabled = el("second").disabled = el("description").readOnly = true;
   el("check").hidden = true;
   el("next").hidden = false;
