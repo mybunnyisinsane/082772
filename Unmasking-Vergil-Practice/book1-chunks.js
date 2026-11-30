@@ -125,4 +125,82 @@ P('What arrangement lies beneath saepta armīs soliōque altē subnixa?',['Dido 
 ],['What complete picture of Dido closes the selection?',['An authoritative ruler administering justice and organizing civic labor','A private mourner hiding from her subjects','A warrior abandoning law'],'Combine the temple, throne, laws, and allocation of work.','Dido appears securely enthroned, dispensing law and organizing her new kingdom.'])]
 };
 
+// Book I: connect selected transformations to more precise poetic terms.
+const BOOK1_DEVICE_QUESTIONS = [
+  [
+    "1.1–4",
+    0,
+    "In arma virumque canō, weapons stand for warfare as a whole.",
+    "Synecdoche",
+    "Hyperbaton",
+    "Personification",
+    "Weapons are one part of war, so the part stands for the whole."
+  ],
+  [
+    "1.1–4",
+    3,
+    "In memorem … īram, the adjective and noun agree but are separated.",
+    "Hyperbaton",
+    "Ellipsis",
+    "Anaphora",
+    "The words belong together grammatically but are placed apart."
+  ],
+  [
+    "1.23–28",
+    1,
+    "Compare repostum with repositum. What is the loss of the internal i called?",
+    "Syncope",
+    "Elision",
+    "Ellipsis",
+    "Syncope drops a sound inside a word; elision operates across word boundaries, and ellipsis omits a word or phrase."
+  ],
+  [
+    "1.88–91",
+    0,
+    "In pontō nox incubat atra, night is pictured as a living being lying upon the sea.",
+    "Personification",
+    "Hyperbole",
+    "Simile",
+    "Giving night a lifelike action makes the darkness feel oppressive."
+  ],
+  [
+    "1.96–101",
+    0,
+    "Tȳdīde identifies Diomedes through the name of his father, Tydeus.",
+    "Patronymic",
+    "Hyperbaton",
+    "Synecdoche",
+    "A patronymic is a name formed from the father's name."
+  ],
+  [
+    "1.102–107",
+    1,
+    "Compare fluctūs ad sīdera tollit and praeruptus aquae mōns. Which devices appear, in that order?",
+    "Hyperbole, then metaphor",
+    "Metaphor, then hyperbole",
+    "Simile, then personification",
+    "Reaching the stars exaggerates the height; calling a wave a mountain is a metaphor."
+  ],
+  [
+    "1.498–502",
+    0,
+    "Qualis introduces Diana among the Oreads in a comparison for Dido’s entrance that develops over several lines.",
+    "Epic simile",
+    "Personification",
+    "Synecdoche",
+    "The epic simile develops a whole scene around Diana to help us picture Dido."
+  ]
+];
+for (const [cite, after, lead, correct, wrong1, wrong2, feedback] of BOOK1_DEVICE_QUESTIONS) {
+  const chunk = Object.values(BOOK1_CHUNK_DATA).flat().find(c => c.cite === cite);
+  const prior = chunk.questions.filter(q => q.type === 'Identify the transformation')[after];
+  chunk.questions.splice(chunk.questions.indexOf(prior) + 1, 0, {
+    stage: 2, type: 'Name the poetic device',
+    prompt: lead.endsWith('?') ? lead : lead + ' Which poetic device is this?',
+    choices: [correct, wrong1, wrong2], answer: 0,
+    hint: 'Look at what happens to the specific Latin expression in the question.',
+    feedback: correct + ': ' + feedback
+  });
+}
+
 VERGIL_PASSAGES.filter(p=>p.cite.startsWith('Aeneid 1.')).forEach(p=>{p.chunks=BOOK1_CHUNK_DATA[p.cite]||[];});
