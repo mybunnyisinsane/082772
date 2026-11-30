@@ -1213,6 +1213,10 @@ for(const p of VERGIL_PASSAGES.filter(x=>x.cite.startsWith('Aeneid 2.'))){
   p.chunks=p.chunks.flatMap(c=>BOOK2_CUES.filter(([from])=>'2.'+from===c.cite).map(([,range,cue,indices,check])=>{
     const questions=(indices?indices.map(i=>c.questions[i]):c.questions).map(q=>({...q,prompt:'<small>Latin reference — '+cue+'</small><br>'+q.prompt}));
     if(check){const [prompt,...choices]=check.split('|');questions.push({stage:3,type:'Read the whole idea',prompt:'<small>Latin reference — '+cue+'</small><br>'+prompt,choices,answer:0,hint:'Reread this short range in your clean copy.',feedback:choices[0]+'.'});}
-    return {...c,cite:'2.'+range,questions};
+    const first = Number(p.cite.split('.')[1].split('–')[0]);
+    const [start,end] = range.split('–').map(Number);
+    const indexes = Array.from({length:end-start+1},(_,i)=>start-first+i);
+    const lines = indexes.every(i=>i>=0 && typeof p.lines?.[i]==='string' && p.lines[i].trim()) ? indexes : [];
+    return {...c,cite:'2.'+range,lines,questions};
   }));
 }
