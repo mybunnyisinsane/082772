@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mostellāria | Latin Tools</title>
+<style>
+:root { color-scheme: light; font-family: system-ui,sans-serif; color: #1b2838; background: #f5f6f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 760px; margin: auto; padding: 28px 18px 60px; }
+a { color: #274e78; }
+h1, blockquote { font-family: Georgia,serif; }
+h1 { margin: 24px 0 6px; font-size: clamp(2.4rem,8vw,4.3rem); }
+header p { margin: 0 0 24px; color: #526274; }
+section { background: #fff; border: 1px solid #d8e0e9; border-radius: 16px; padding: clamp(18px,5vw,34px); }
+.status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: #526274; }
+progress { width: 100%; accent-color: #315e8d; }
+blockquote { margin: 25px 0; padding: 4px 0 4px 18px; border-left: 4px solid #315e8d; font-size: clamp(1.35rem,5vw,2rem); line-height: 1.4; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 10px; font-weight: 700; }
+.answers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+label { display: flex; align-items: center; gap: 8px; padding: 10px; border: 1px solid #b9c9d9; border-radius: 8px; cursor: pointer; }
+label:has(input:checked) { background: #e7f0fa; border-color: #315e8d; }
+button { font: inherit; font-weight: 650; border: 1px solid #244d77; border-radius: 8px; padding: 10px 16px; background: #244d77; color: white; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid #925015; outline-offset: 3px; }
+#feedback { margin: 16px 0; min-height: 1.5em; line-height: 1.5; }
+#again { margin-top: 10px; }
+footer { margin-top: 20px; line-height: 1.5; color: #526274; font-size: .9rem; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<a href="../">Latin Tools</a>
+<header>
+<h1 lang="la">Mostellāria</h1>
+<p lang="la">Actūs I et II</p>
+</header>
+<section aria-label="Speaker matching">
+<div class="status"><span id="position"></span><span id="score"></span></div>
+<progress id="progress" aria-label="Questions answered" max="10" value="0"></progress>
+<form id="practice">
+<blockquote id="quote" lang="la" tabindex="-1"></blockquote>
+<fieldset id="choices">
+<legend lang="la">Quis hoc dīcit?</legend>
+<div class="answers" id="answers" lang="la"></div>
+</fieldset>
+<p id="feedback" role="status"></p>
+<button id="check" type="submit">Check answer</button>
+<button id="next" type="button" hidden>Next quotation</button>
+</form>
+<div id="results" hidden>
+<h2 tabindex="-1" id="resultTitle">Practice complete</h2>
+<p id="summary"></p>
+<button id="again" type="button">Shuffle and try again</button>
+</div>
+<noscript>Enable JavaScript to use this activity.</noscript>
+</section>
+<footer>Quotations from Rachel Beth Cunning’s <cite>Mostellāria: An Adapted Latin Play</cite>.</footer>
+</main>
+<script>
+const questions = [
+  [
+    "Ego vīlla mala et fīlius malus iam sum.",
+    "Buccō",
+    "I.II · p. 11",
+    "fīlius malus"
+  ],
+  [
+    "Fuge ā vīllā! Fuge ad mē!",
+    "Āfer",
+    "II.II · p. 33",
+    "Fuge ā vīllā"
+  ],
+  [
+    "Dī Prīscum ament et nōn Āfrum ament!",
+    "Caepiō",
+    "I.I · p. 8",
+    "Prīscum ament"
+  ],
+  [
+    "Pater tuus sum! Cūr intrāre nōn possum?",
+    "Prīscus",
+    "II.II · p. 32",
+    "Pater tuus sum"
+  ],
+  [
+    "Ego habeō dolum optimum Prīscō!",
+    "Āfer",
+    "II.I · p. 30",
+    "dolum optimum"
+  ],
+  [
+    "Possumne in viā dormīre?",
+    "Calidus",
+    "I.IV · p. 20",
+    "dormīre"
+  ],
+  [
+    "Vah—bibāmus et cēnam edāmus cum amīcīs!",
+    "Buccō",
+    "I.II · p. 11",
+    "bibāmus et cēnam edāmus"
+  ],
+  [
+    "Erisne semper amīca Buccōnis? Pecūniamne tibi semper dabit?",
+    "Scapha",
+    "I.III · p. 15",
+    "Pecūniamne"
+  ],
+  [
+    "Sī tū mē amās, cūr ego lībera nōn sum sīcut Flōra?",
+    "Macula",
+    "I.IV · p. 22",
+    "lībera nōn sum sīcut Flōra"
+  ],
+  [
+    "Multī virī mē amant, sed ego multōs virōs nōn amō. Ego amō Buccōnem.",
+    "Flōra",
+    "I.III · p. 16",
+    "Ego amō Buccōnem"
+  ]
+];
+const speakers = ["Āfer", "Buccō", "Caepiō", "Calidus", "Prīscus", "Scapha", "Flōra", "Macula"];
+const el = id => document.getElementById(id);
+let round;
+let index;
+let correct;
+let answered;
+
+for (const speaker of speakers) {
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "speaker";
+  input.value = speaker;
+  label.append(input, speaker);
+  el("answers").append(label);
+}
+
+function updateProgress() {
+  el("position").textContent = "Quotation " + (index + 1) + " of " + round.length;
+  el("score").textContent = correct + " correct";
+  el("progress").value = index + Number(answered);
+}
+
+function showQuestion(focus) {
+  answered = false;
+  el("practice").reset();
+  el("choices").disabled = false;
+  el("feedback").textContent = "";
+  el("quote").textContent = "“" + round[index][0] + "”";
+  el("check").hidden = false;
+  el("next").hidden = true;
+  el("next").textContent = index === round.length - 1 ? "See results" : "Next quotation";
+  updateProgress();
+  if (focus) el("quote").focus();
+}
+
+function start(shuffle) {
+  round = [...questions];
+  if (shuffle) {
+    for (let i = round.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [round[i], round[j]] = [round[j], round[i]];
+    }
+  }
+  index = 0;
+  correct = 0;
+  el("practice").hidden = false;
+  el("results").hidden = true;
+  showQuestion(shuffle);
+}
+
+el("practice").addEventListener("submit", event => {
+  event.preventDefault();
+  if (answered) return;
+  const choice = new FormData(el("practice")).get("speaker");
+  if (!choice) {
+    el("feedback").textContent = "Choose a speaker first.";
+    el("answers").querySelector("input").focus();
+    return;
+  }
+  const [, speaker, passage, clue] = round[index];
+  const isCorrect = choice === speaker;
+  correct += Number(isCorrect);
+  answered = true;
+  const latin = document.createElement("em");
+  latin.lang = "la";
+  latin.textContent = clue;
+  el("feedback").replaceChildren(
+    (isCorrect ? "Correct. " : "The speaker is ") + speaker + ". Look for ",
+    latin,
+    " (" + passage + ")."
+  );
+  el("choices").disabled = true;
+  updateProgress();
+  el("check").hidden = true;
+  el("next").hidden = false;
+  el("next").focus();
+});
+
+el("next").addEventListener("click", () => {
+  if (!answered) return;
+  index++;
+  if (index < round.length) {
+    showQuestion(true);
+    return;
+  }
+  el("position").textContent = round.length + " quotations answered";
+  el("practice").hidden = true;
+  el("results").hidden = false;
+  el("summary").textContent = "You matched " + correct + " of " + round.length + " quotations.";
+  el("resultTitle").focus();
+});
+
+el("again").addEventListener("click", () => start(true));
+start(false);
+</script>
+</body>
+</html>
