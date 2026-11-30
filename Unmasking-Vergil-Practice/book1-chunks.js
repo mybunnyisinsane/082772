@@ -1053,3 +1053,166 @@ VERGIL_PASSAGES.splice(VERGIL_PASSAGES.findIndex(p=>p.cite==='Aeneid 2.40–56')
     }
   ]
 });
+
+// Short read-along ranges and numbered Latin cues for Book II.
+const BOOK2_CUES=[
+  [
+    "40–42",
+    "40–42",
+    "40: magnā comitante catervā"
+  ],
+  [
+    "43–44",
+    "42–44",
+    "43: avectōs hostīs; 44: dolīs Danaum"
+  ],
+  [
+    "45–49",
+    "45–48",
+    "45–48: aut",
+    [
+      0,
+      1
+    ],
+    "What does Laocoön argue the horse might be?|A hiding place or a siege device|A Trojan shrine|A Greek ship"
+  ],
+  [
+    "45–49",
+    "47–49",
+    "48: equō nē crēdite; 49: timeō Danaōs",
+    [
+      2
+    ]
+  ],
+  [
+    "50–53",
+    "50–53",
+    "51: alvum; 53: gemitum"
+  ],
+  [
+    "54–56",
+    "54–56",
+    "54: deum; 56: stāret"
+  ],
+  [
+    "201–205",
+    "201–204",
+    "201: ductus … sorte",
+    [
+      0,
+      1
+    ],
+    "What is Laocoön doing before the serpents arrive?|Sacrificing a bull|Attacking the horse|Opening the gates"
+  ],
+  [
+    "201–205",
+    "203–205",
+    "204: angues; 205: ad lītora tendunt",
+    [
+      2
+    ]
+  ],
+  [
+    "206–211",
+    "206–209",
+    "206: pectora … arrēcta; 209: spūmante salō",
+    [],
+    "How do the serpents approach?|Their chests rise above the waves|They travel over dry land|They remain still beneath the waves"
+  ],
+  [
+    "206–211",
+    "208–211",
+    "210: ardentīs … oculōs"
+  ],
+  [
+    "212–215",
+    "212–215",
+    "214: amplexus; 215: dēpascitur"
+  ],
+  [
+    "216–219",
+    "216–219",
+    "216: subeuntem … ferentem; 218: bis … bis"
+  ],
+  [
+    "220–224",
+    "220–222",
+    "222: ad sīdera",
+    [
+      0
+    ],
+    "What two things does Laocoön do at once?|He tries to tear apart the coils and cries out|He flees and calls his sons|He strikes the bull and prays"
+  ],
+  [
+    "220–224",
+    "222–224",
+    "223: quālis mūgītus; 224: taurus",
+    [
+      1,
+      2
+    ]
+  ],
+  [
+    "225–227",
+    "225–227",
+    "226: Trītōnidis"
+  ],
+  [
+    "228–231",
+    "228–231",
+    "230: ferunt; 230–231: sacrum … rōbur"
+  ],
+  [
+    "232–236",
+    "232–234",
+    "232: dūcendum … ōranda",
+    [
+      0,
+      1
+    ],
+    "What do the Trojans do after calling for the image to be brought in?|They open the walls|They seal the gates|They burn it outside"
+  ],
+  [
+    "232–236",
+    "234–236",
+    "235: rotārum; 236: vincula",
+    [
+      2
+    ]
+  ],
+  [
+    "237–240",
+    "237–240",
+    "237–238: māchina … fēta armīs"
+  ],
+  [
+    "241–245",
+    "241–244",
+    "241: ō patria; 242–243: quater",
+    [
+      0,
+      1
+    ],
+    "What warning do the Trojans ignore?|The horse stops and the weapons inside make a sound|Cassandra blocks the gate|The serpents return"
+  ],
+  [
+    "241–245",
+    "242–245",
+    "244: īnstāmus tamen; 245: sistimus",
+    [
+      2
+    ]
+  ],
+  [
+    "246–249",
+    "246–249",
+    "247: nōn umquam crēdita; 248–249: ultimus … diēs"
+  ]
+];
+for(const p of VERGIL_PASSAGES.filter(x=>x.cite.startsWith('Aeneid 2.'))){
+  p.chunks=p.chunks.flatMap(c=>BOOK2_CUES.filter(([from])=>'2.'+from===c.cite).map(([,range,cue,indices,check])=>{
+    const questions=(indices?indices.map(i=>c.questions[i]):c.questions).map(q=>({...q,prompt:'<small>Latin reference — '+cue+'</small><br>'+q.prompt}));
+    if(check){const [prompt,...choices]=check.split('|');questions.push({stage:3,type:'Read the whole idea',prompt:'<small>Latin reference — '+cue+'</small><br>'+prompt,choices,answer:0,hint:'Reread this short range in your clean copy.',feedback:choices[0]+'.'});}
+    return {...c,cite:'2.'+range,questions};
+  }));
+}
