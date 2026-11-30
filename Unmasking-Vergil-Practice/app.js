@@ -32,7 +32,7 @@ function loadChunk(i){
   const pathLabels=bookOne?['1 Unmask','2 Classify','3 Read whole']:['1 Notice','2 Rebuild','3 Name it'];
   document.querySelectorAll('#learningPath span').forEach((s,n)=>s.textContent=pathLabels[n]);
   const firstLine=Number(p.cite.match(/Aeneid \d+\.(\d+)/)[1]);
-  $('#passage').innerHTML=p.source ? `<a href="${p.source}" target="_blank" rel="noopener noreferrer">Open Aeneid Clean Copy</a> — read lines ${c.cite} alongside these questions.` : c.lines.map(n=>`<span class="line"><span class="line-number">${firstLine+n}</span><span>${p.lines[n]}</span></span>`).join('');
+  $('#passage').innerHTML=p.source && !c.lines.length ? `<a href="${p.source}" target="_blank" rel="noopener noreferrer">Open Aeneid Clean Copy</a> — read lines ${c.cite} alongside these questions.` : c.lines.map(n=>`<span class="line"><span class="line-number">${firstLine+n}</span><span>${p.lines[n]}</span></span>`).join('');
   render();
 }
 
