@@ -219,3 +219,317 @@ for (const [lesson, [cite, after, lead, correct, wrong1, wrong2, feedback]] of B
 }
 
 VERGIL_PASSAGES.filter(p=>p.cite.startsWith('Aeneid 1.')).forEach(p=>{p.chunks=BOOK1_CHUNK_DATA[p.cite]||[];});
+
+// Book II read-along; the original lines remain in the course clean copy.
+VERGIL_PASSAGES.splice(VERGIL_PASSAGES.findIndex(p=>p.cite.startsWith('Aeneid 4.')),0,{
+  "cite": "Aeneid 2.40–56",
+  "label": "Laocoön Warns the Trojans",
+  "status": "AP selection · Read-along",
+  "title": "Laocoön and the Trojan Horse",
+  "source": "https://docs.google.com/document/d/1-hOkwIdvETEu1qGymGTPBoarqA1zRjhPbOfQw7t35mM/edit?usp=drivesdk",
+  "chunks": [
+    {
+      "cite": "2.40–42",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "Who is doing the accompanying in magnā comitante catervā?",
+          "choices": [
+            "A large crowd",
+            "Laocoön",
+            "The Greek army"
+          ],
+          "answer": 0,
+          "hint": "Catervā and comitante agree.",
+          "feedback": "The crowd accompanies Laocoön as he rushes down."
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "Which transformation helps unpack magnā comitante catervā?",
+          "choices": [
+            "Participial phrasing",
+            "Poetic name or epithet",
+            "Separated word groups"
+          ],
+          "answer": 0,
+          "hint": "Look at comitante.",
+          "feedback": "The participle compresses an accompanying action."
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "What construction joins catervā and comitante?",
+          "choices": [
+            "Ablative absolute — an ablative noun and participle giving the circumstances",
+            "Indirect statement — an accusative subject with an infinitive",
+            "Relative clause — a clause introduced by a relative word"
+          ],
+          "answer": 0,
+          "hint": "Both forms are ablative.",
+          "feedback": "The ablative absolute means ‘with a large crowd accompanying him.’"
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "How does Laocoön arrive and address the Trojans?",
+          "choices": [
+            "He rushes down and reproaches them for their judgment.",
+            "He enters quietly and praises their decision.",
+            "He stays in the citadel and sends a messenger."
+          ],
+          "answer": 0,
+          "hint": "Follow the movement and then the speech.",
+          "feedback": "His urgent descent and reproach mark the danger he sees."
+        }
+      ]
+    },
+    {
+      "cite": "2.43–44",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What does the question containing avectōs hostīs ask?",
+          "choices": [
+            "Do you believe the enemy has sailed away?",
+            "Do you believe the enemy is arriving?",
+            "Do you believe the enemy surrendered?"
+          ],
+          "answer": 0,
+          "hint": "Read hostīs as accusative plural.",
+          "feedback": "Hostīs is the enemy soldiers, the subject of the indirect statement."
+        },
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "Whose deceit is meant by dolīs Danaum?",
+          "choices": [
+            "The Greeks’",
+            "The Trojans’",
+            "The gods’"
+          ],
+          "answer": 0,
+          "hint": "Danaum is a genitive plural.",
+          "feedback": "Danaum means ‘of the Greeks.’"
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "What do hostīs → hostēs and Danaum → Danaōrum have in common?",
+          "choices": [
+            "Poetic or alternate forms",
+            "Separated word groups",
+            "Omission (ellipsis)"
+          ],
+          "answer": 0,
+          "hint": "The grammatical role stays the same.",
+          "feedback": "Both are alternate endings."
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "Laocoön asks what the Trojans believe to challenge their judgment. What kind of questions are these?",
+          "choices": [
+            "Rhetorical questions — questions asked to make a point",
+            "Apostrophe — direct address to someone absent or to a thing",
+            "Hyperbole — deliberate exaggeration"
+          ],
+          "answer": 0,
+          "hint": "Is he seeking new information or making a point?",
+          "feedback": "The questions challenge the Trojans’ assumptions rather than seek information."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "Which two assumptions does he challenge?",
+          "choices": [
+            "That the Greeks have left and that their gifts are safe.",
+            "That the Greeks will return and that the horse is dangerous.",
+            "That Troy has fallen and that no one escaped."
+          ],
+          "answer": 0,
+          "hint": "Consider both the enemy and the gift.",
+          "feedback": "Laocoön doubts both the departure and the apparent goodwill."
+        }
+      ]
+    },
+    {
+      "cite": "2.45–49",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What does the repeated aut do in lines 45–48?",
+          "choices": [
+            "It introduces alternative explanations.",
+            "It supplies evidence for one settled explanation.",
+            "It lists events in time order."
+          ],
+          "answer": 0,
+          "hint": "Aut means ‘or.’",
+          "feedback": "He proposes hidden Greeks, a siege device, or some other trick."
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "Which device describes aut recurring at the start of successive clauses?",
+          "choices": [
+            "Anaphora",
+            "Asyndeton",
+            "Hyperbole"
+          ],
+          "answer": 0,
+          "hint": "Anaphora repeats an opening; asyndeton omits conjunctions; hyperbole exaggerates.",
+          "feedback": "The repeated opening aut is anaphora. It stacks possible dangers."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "Why does Laocoön warn against trusting the horse?",
+          "choices": [
+            "Every explanation he offers leaves room for danger or deceit.",
+            "He has already seen soldiers climb out.",
+            "He knows exactly which explanation is true."
+          ],
+          "answer": 0,
+          "hint": "Focus on why certainty is unnecessary.",
+          "feedback": "Any of the alternatives is enough to justify caution."
+        }
+      ]
+    },
+    {
+      "cite": "2.50–53",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What does alvus refer to in the spear episode?",
+          "choices": [
+            "The horse’s hollow interior",
+            "Laocoön’s stomach",
+            "The space under the city gate"
+          ],
+          "answer": 0,
+          "hint": "Track where the spear lands.",
+          "feedback": "The wooden horse has an interior pictured as a belly."
+        },
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What produces the groan in line 53?",
+          "choices": [
+            "The hollow structure resonates after the blow.",
+            "Laocoön cries out because he is wounded.",
+            "The Trojans shout from the walls."
+          ],
+          "answer": 0,
+          "hint": "Find the subject of the verbs of sounding.",
+          "feedback": "The hollow spaces echo and give a groan."
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "What broad transformation helps decode the horse’s alvus?",
+          "choices": [
+            "Metaphor or image",
+            "Poetic or alternate forms",
+            "Omission (ellipsis)"
+          ],
+          "answer": 0,
+          "hint": "A bodily term makes the structure easier to picture.",
+          "feedback": "The image of a belly helps us picture the horse’s hollow interior."
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "What more precise device calls a wooden interior a belly without an explicit comparison?",
+          "choices": [
+            "Metaphor",
+            "Simile",
+            "Hyperbaton"
+          ],
+          "answer": 0,
+          "hint": "Look at the word alvus itself.",
+          "feedback": "Metaphor describes the wooden interior as a part of a body."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "What does the spear throw reveal?",
+          "choices": [
+            "The horse sounds hollow, but the sound alone does not establish what is inside.",
+            "The spear exposes the Greek soldiers to view.",
+            "It proves the horse is solid throughout."
+          ],
+          "answer": 0,
+          "hint": "Separate what the Trojans hear from what they can know.",
+          "feedback": "The impact draws attention to the interior without revealing its contents."
+        }
+      ]
+    },
+    {
+      "cite": "2.54–56",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "Which familiar form corresponds to deum here?",
+          "choices": [
+            "deōrum",
+            "deīs",
+            "deōs"
+          ],
+          "answer": 0,
+          "hint": "It means ‘of the gods.’",
+          "feedback": "Deum is genitive plural."
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "Which transformation is present in deum → deōrum?",
+          "choices": [
+            "Poetic or alternate forms",
+            "Omission (ellipsis)",
+            "Separated word groups"
+          ],
+          "answer": 0,
+          "hint": "Compare the endings.",
+          "feedback": "Vergil uses the shorter genitive plural."
+        },
+        {
+          "stage": 2,
+          "type": "Name the technique",
+          "prompt": "What does stāret imply about Troy in line 56?",
+          "choices": [
+            "Troy would still stand, but in fact it does not.",
+            "Troy still stands, and Aeneas expects no change.",
+            "Troy might fall at some future time."
+          ],
+          "answer": 0,
+          "hint": "Read it as the result of the unreal condition.",
+          "feedback": "The counterfactual presents a result that did not happen."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "What does Aeneas say could have gone differently?",
+          "choices": [
+            "The Trojans could have attacked the Greeks’ hiding place, and Troy would still stand.",
+            "The Greeks could have taken Troy sooner by abandoning the horse.",
+            "Laocoön could have saved Troy by welcoming the horse."
+          ],
+          "answer": 0,
+          "hint": "Follow the condition through the result in line 56.",
+          "feedback": "Looking back, Aeneas imagines that heeding Laocoön could have saved Troy."
+        }
+      ]
+    }
+  ]
+});
