@@ -547,3 +547,509 @@ VERGIL_PASSAGES.splice(VERGIL_PASSAGES.findIndex(p=>p.cite.startsWith('Aeneid 4.
     }
   ]
 });
+
+// Second Book II read-along, immediately after the warning.
+VERGIL_PASSAGES.splice(VERGIL_PASSAGES.findIndex(p=>p.cite==='Aeneid 2.40–56')+1,0,{
+  "cite": "Aeneid 2.201–249",
+  "label": "Laocoön, the serpents, and the horse",
+  "status": "AP selection · Read-along",
+  "title": "From Laocoön’s sacrifice to Troy’s last day",
+  "source": "https://docs.google.com/document/d/1-hOkwIdvETEu1qGymGTPBoarqA1zRjhPbOfQw7t35mM/edit?usp=drivesdk",
+  "chunks": [
+    {
+      "cite": "2.201–205",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What does sorte tell you about Laocoön’s appointment?",
+          "choices": [
+            "He was chosen by lot",
+            "He inherited the office",
+            "He volunteered"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The ablative gives the means of selection."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "Which technique uses ductus to give the background to Laocoön’s sacrifice?",
+          "choices": [
+            "Participial phrasing — a participle condenses a clause",
+            "Ellipsis — a word or phrase is omitted",
+            "Hyperbole — deliberate exaggeration"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Ductus gives the background: Laocoön had been selected as priest."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "What interrupts the sacrifice?",
+          "choices": [
+            "Two serpents approach from Tenedos",
+            "The bull escapes",
+            "A Greek fleet lands"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that two serpents approach from Tenedos."
+        }
+      ]
+    },
+    {
+      "cite": "2.206–211",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What familiar ending appears as -īs in ardentīs?",
+          "choices": [
+            "-ēs, accusative plural",
+            "-is, genitive singular",
+            "-ibus, ablative plural"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Ardentīs agrees with oculōs."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "What kind of change is ardentīs → ardentēs?",
+          "choices": [
+            "Poetic or alternate form — a different form with the same grammatical role",
+            "Hyperbaton — separation of related words",
+            "Personification — a lifelike act given to something nonhuman"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The adjective keeps its case, number, and meaning."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "How does Aeneas make the approach feel threatening?",
+          "choices": [
+            "He adds the foam, fiery eyes, and flickering tongues",
+            "He describes still water and sleeping creatures",
+            "He hides the serpents until they strike"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that he adds the foam, fiery eyes, and flickering tongues."
+        }
+      ]
+    },
+    {
+      "cite": "2.212–215",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What does depascitur suggest about the attack?",
+          "choices": [
+            "The serpent feeds on its victim’s limbs",
+            "It shields the children with its body",
+            "It releases its victim without biting"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The verb describes feeding, here with a bite."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "Which technique lets Vergil compactly express the action in amplexus?",
+          "choices": [
+            "Participial phrasing",
+            "Poetic alternate form",
+            "Anaphora"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "A participle fits the act of embracing into the account of the attack."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "Who is attacked first?",
+          "choices": [
+            "Laocoön’s two sons",
+            "Laocoön himself",
+            "The crowd as a whole"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that laocoön’s two sons."
+        }
+      ]
+    },
+    {
+      "cite": "2.216–219",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What is Laocoön doing when the serpents seize him?",
+          "choices": [
+            "Coming to help and carrying weapons",
+            "Leading the boys away after the attack",
+            "Summoning the snakes with a sacrifice"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Subeuntem and ferentem describe him as he approaches."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "What device is created by bis at the start of both descriptions of the coils?",
+          "choices": [
+            "Anaphora",
+            "Chiasmus",
+            "Ellipsis"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Anaphora repeats a word at successive openings. The repeated bis makes us count the coils."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "What happens to Laocoön’s rescue attempt?",
+          "choices": [
+            "The serpents seize him and wrap him in their coils",
+            "He kills one of the serpents",
+            "His sons escape while he distracts the serpents"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that the serpents seize him and wrap him in their coils."
+        }
+      ]
+    },
+    {
+      "cite": "2.220–224",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What does ad sīdera tell you about Laocoön’s cries?",
+          "choices": [
+            "They are extremely loud",
+            "They come from the sky",
+            "They are silent prayers"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The cries figuratively reach the stars."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "Which device is introduced by quālis in line 223?",
+          "choices": [
+            "Simile",
+            "Metonymy",
+            "Hyperbaton"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Quālis explicitly compares Laocoön’s cries to the bellowing of a wounded sacrificial bull."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "Why is the bull comparison especially apt?",
+          "choices": [
+            "The priest who began by sacrificing a bull now sounds like a wounded victim",
+            "The bull returns to protect him",
+            "It makes his death seem calm"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that the priest who began by sacrificing a bull now sounds like a wounded victim."
+        }
+      ]
+    },
+    {
+      "cite": "2.225–227",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "Whom does Trītōnidis identify?",
+          "choices": [
+            "Minerva",
+            "Juno",
+            "Venus"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The shield and the goddess’s shrine identify Minerva."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "Which transformation is at work in Trītōnidis?",
+          "choices": [
+            "Poetic name or epithet",
+            "Omission of a verb",
+            "Separated word groups"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Trītōnis is a poetic name for Minerva."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "Where do the serpents go after the attack?",
+          "choices": [
+            "To Minerva’s shrine, beneath the goddess’s feet and shield",
+            "Back to Tenedos",
+            "Into the wooden horse"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that to Minerva’s shrine, beneath the goddess’s feet and shield."
+        }
+      ]
+    },
+    {
+      "cite": "2.228–231",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "Who claims that Laocoön deserved punishment?",
+          "choices": [
+            "The frightened Trojans",
+            "Minerva speaking aloud",
+            "Aeneas speaking for himself"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Ferunt presents what people say, not a divine verdict."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "How does sacrum … robur make the horse sound?",
+          "choices": [
+            "It presents the wooden object as sacred",
+            "It names the horse’s Greek builder",
+            "It says the horse is made of bronze"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The description reflects the Trojans’ interpretation of the object."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "What do the Trojans conclude about the spear throw?",
+          "choices": [
+            "They take the attack as punishment for striking the horse",
+            "They take it as proof that Laocoön was right",
+            "They decide the attack has nothing to do with the horse"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that they take the attack as punishment for striking the horse."
+        }
+      ]
+    },
+    {
+      "cite": "2.232–236",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What action do the Trojans call for in ducendum?",
+          "choices": [
+            "The image must be brought in",
+            "The image must be sent back to Tenedos",
+            "The city must be abandoned"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Ducendum conveys what they think ought to be done."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "Which form expresses necessity in ducendum and ōranda?",
+          "choices": [
+            "Gerundive",
+            "Present active participle",
+            "Perfect active infinitive"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "These gerundives convey what the Trojans insist must be done."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "How do the Trojans prepare for the horse?",
+          "choices": [
+            "They open the walls and equip it with wheels and ropes",
+            "They barricade the gate",
+            "They dismantle it outside the city"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that they open the walls and equip it with wheels and ropes."
+        }
+      ]
+    },
+    {
+      "cite": "2.237–240",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What is the machine carrying in fēta armīs?",
+          "choices": [
+            "Weapons",
+            "Sacrificial grain",
+            "Wedding gifts"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Armīs tells what the machine is full of."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "What device describes the horse as fēta, as if pregnant with weapons?",
+          "choices": [
+            "Metaphor",
+            "Anaphora",
+            "Hyperbaton"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "A bodily condition describes the cargo hidden inside the horse."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "What contrast marks the horse’s entrance?",
+          "choices": [
+            "The children sing while the horse enters ominously",
+            "The children flee while the horse remains outside",
+            "The Trojans hear the Greeks surrender"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that the children sing while the horse enters ominously."
+        }
+      ]
+    },
+    {
+      "cite": "2.241–245",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What does quater tell us about the warning at the gate?",
+          "choices": [
+            "It happens four times",
+            "It happens once",
+            "It does not happen at all"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The repeated numeral underlines repeated chances to notice."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "What device is Aeneas using when he directly addresses his homeland?",
+          "choices": [
+            "Apostrophe",
+            "Simile",
+            "Ellipsis"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "Apostrophe is direct address to an absent person or to something that cannot answer. Here Aeneas addresses Troy."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "What do the Trojans do despite the warning?",
+          "choices": [
+            "They press on and place the horse in the citadel",
+            "They search the horse and find the soldiers",
+            "They leave the horse outside overnight"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that they press on and place the horse in the citadel."
+        }
+      ]
+    },
+    {
+      "cite": "2.246–249",
+      "lines": [],
+      "questions": [
+        {
+          "stage": 1,
+          "type": "Unmask the expression",
+          "prompt": "What does nōn umquam crēdita tell us about Cassandra?",
+          "choices": [
+            "The Trojans never believed her",
+            "She refused to speak",
+            "The Trojans finally believed her"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The negative marks how her warnings are received."
+        },
+        {
+          "stage": 2,
+          "type": "Name or explain the technique",
+          "prompt": "What is the effect of calling this the Trojans’ last day while they decorate the shrines?",
+          "choices": [
+            "It contrasts what Aeneas knows with what the celebrating Trojans know",
+            "It suggests that the Trojans intentionally prepare for death",
+            "It shows that the Greeks have already been defeated"
+          ],
+          "answer": 0,
+          "hint": "Use the Latin and its immediate context.",
+          "feedback": "The reader recognizes a disaster the celebrating Trojans do not; this is dramatic irony."
+        },
+        {
+          "stage": 3,
+          "type": "Read the whole idea",
+          "prompt": "How does this selection close?",
+          "choices": [
+            "Cassandra goes unheard while the Trojans decorate the shrines",
+            "Cassandra persuades the Trojans to remove the horse",
+            "The Greeks publicly explain their plan"
+          ],
+          "answer": 0,
+          "hint": "Reread the whole unit in your clean copy.",
+          "feedback": "The passage shows that cassandra goes unheard while the Trojans decorate the shrines."
+        }
+      ]
+    }
+  ]
+});
