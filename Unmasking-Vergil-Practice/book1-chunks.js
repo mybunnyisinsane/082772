@@ -191,14 +191,29 @@ const BOOK1_DEVICE_QUESTIONS = [
     "The epic simile develops a whole scene around Diana to help us picture Dido."
   ]
 ];
-for (const [cite, after, lead, correct, wrong1, wrong2, feedback] of BOOK1_DEVICE_QUESTIONS) {
+const BOOK1_DEVICE_DEFINITIONS = {
+  "Synecdoche": "a part stands for the whole",
+  "Hyperbaton": "words that belong together are separated",
+  "Personification": "something nonhuman is given a human or lifelike action",
+  "Ellipsis": "an understood word or phrase is left out",
+  "Anaphora": "the same word starts successive phrases or clauses",
+  "Syncope": "a sound is dropped from inside a word",
+  "Elision": "a sound is dropped where two words meet in verse",
+  "Hyperbole": "deliberate exaggeration",
+  "Simile": "an explicit comparison",
+  "Patronymic": "a name formed from the name of one’s father",
+  "Metaphor": "one thing is described as another"
+};
+for (const [lesson, [cite, after, lead, correct, wrong1, wrong2, feedback]] of BOOK1_DEVICE_QUESTIONS.entries()) {
+  const names = [correct, wrong1, wrong2];
+  const explain = name => name + ' — ' + BOOK1_DEVICE_DEFINITIONS[name];
   const chunk = Object.values(BOOK1_CHUNK_DATA).flat().find(c => c.cite === cite);
   const prior = chunk.questions.filter(q => q.type === 'Identify the transformation')[after];
   chunk.questions.splice(chunk.questions.indexOf(prior) + 1, 0, {
     stage: 2, type: 'Name the poetic device',
     prompt: lead.endsWith('?') ? lead : lead + ' Which poetic device is this?',
-    choices: [correct, wrong1, wrong2], answer: 0,
-    hint: 'Look at what happens to the specific Latin expression in the question.',
+    choices: lesson < 4 ? names.map(explain) : names, answer: 0,
+    hint: lesson === 4 ? names.map(explain).join('; ') : 'Look at what happens to the specific Latin expression in the question.',
     feedback: correct + ': ' + feedback
   });
 }
