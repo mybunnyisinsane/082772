@@ -218,6 +218,20 @@ for (const [lesson, [cite, after, lead, correct, wrong1, wrong2, feedback]] of B
   });
 }
 
+// Refine the general word-order label once students have identified it.
+{
+  const opening = BOOK1_CHUNK_DATA['Aeneid 1.1–33'][0].questions;
+  const hyperbaton = opening.findIndex(q => q.type === 'Name the poetic device' && q.prompt.includes('memorem'));
+  if (hyperbaton >= 0) opening.splice(hyperbaton + 1, 0, {
+    stage: 2, type: 'Specify the word-order pattern',
+    prompt: 'Now look at all four words in saevae memorem Iūnōnis ob īram. Mark saevae and Iūnōnis as pair A, and memorem and īram as pair B. Ignoring ob, what pattern do the pairs make?',
+    choices: ['Synchysis — interlocking pairs (ABAB)', 'Chiasmus — reversed pairs (ABBA)', 'Adjacent pairs (AABB)'],
+    answer: 0,
+    hint: 'Read the four paired words in the order in which they appear.',
+    feedback: 'Synchysis: saevae (A), memorem (B), Iūnōnis (A), īram (B). Hyperbaton names the separation; synchysis specifies the interlocking pattern. Chiasmus would reverse the second pair: ABBA.'
+  });
+}
+
 VERGIL_PASSAGES.filter(p=>p.cite.startsWith('Aeneid 1.')).forEach(p=>{p.chunks=BOOK1_CHUNK_DATA[p.cite]||[];});
 
 // Book II read-along; the original lines remain in the course clean copy.
