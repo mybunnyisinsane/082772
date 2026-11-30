@@ -24,13 +24,17 @@ button { background: #244d77; color: white; cursor: pointer; }
 :focus-visible { outline: 3px solid #925015; outline-offset: 3px; }
 [hidden] { display: none !important; }
 @media (max-width: 420px) { .controls { grid-template-columns: 1fr; } }
+.write-in { margin-top: 16px; }
+#label-bank { margin: 8px 0 5px; }
+.label-bank { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.label-bank li { background: #edf3f9; border-radius: 5px; padding: 4px 8px; }
 </style>
 </head>
 <body><main>
 <a href="../" lang="la">Mostellāria</a>
 <h1>Latin Conditions</h1>
 <p>Identify the tense and mood of each bold Latin verb. Then type the condition label.</p>
-<details><summary>Condition labels</summary><p>indicative present · indicative past · indicative future · should/would · were/would · had/would have · mixed conditions</p></details>
+
 <section aria-label="Conditions practice">
 <p id="progress"></p>
 <form id="exercise">
@@ -40,7 +44,19 @@ button { background: #244d77; color: white; cursor: pointer; }
 <label><span id="firstLabel"></span><select id="first" required></select></label>
 <label><span id="secondLabel"></span><select id="second" required></select></label>
 </div>
-<p><label>Condition label<input id="description" type="text" autocomplete="off" spellcheck="false" required></label></p>
+<div class="write-in">
+<label>Condition label<input id="description" type="text" autocomplete="off" spellcheck="false" aria-describedby="label-bank label-options" required></label>
+<p id="label-bank">Use one of these labels:</p>
+<ul id="label-options" class="label-bank" aria-label="Condition labels">
+<li>indicative present</li>
+<li>indicative past</li>
+<li>indicative future</li>
+<li>should/would</li>
+<li>were/would</li>
+<li>had/would have</li>
+<li>mixed conditions</li>
+</ul>
+</div>
 <p id="feedback" role="status"></p>
 <button id="check" type="submit">Check answer</button>
 <button id="next" type="button" hidden>Next sentence</button>
