@@ -29,16 +29,16 @@ button { background: #244d77; color: white; cursor: pointer; }
 <body><main>
 <a href="../" lang="la">Mostellāria</a>
 <h1>Latin Conditions</h1>
-<p>Choose the two verb forms that fit the English meaning. Then type the condition label.</p>
+<p>Identify the tense and mood of each bold Latin verb. Then type the condition label.</p>
 <details><summary>Condition labels</summary><p>indicative present · indicative past · indicative future · should/would · were/would · had/would have · mixed conditions</p></details>
 <section aria-label="Conditions practice">
 <p id="progress"></p>
 <form id="exercise">
 <blockquote id="sentence" lang="la" tabindex="-1"></blockquote>
-<p id="meaning"></p>
+<p id="meaning" hidden></p>
 <div class="controls">
-<label>First blank<select id="first" lang="la" required></select></label>
-<label>Second blank<select id="second" lang="la" required></select></label>
+<label><span id="firstLabel"></span><select id="first" required></select></label>
+<label><span id="secondLabel"></span><select id="second" required></select></label>
 </div>
 <p><label>Condition label<input id="description" type="text" autocomplete="off" spellcheck="false" required></label></p>
 <p id="feedback" role="status"></p>
@@ -61,13 +61,11 @@ const sentences = [
     "If the dinner smells good, Caepio cooks well.",
     [
       "olet",
-      "oleat",
-      "olēbit"
+      "coquit"
     ],
     [
-      "coquit",
-      "coquat",
-      "coquet"
+      "present indicative",
+      "present indicative"
     ],
     "indicative present",
     "Present indicative + present indicative."
@@ -78,13 +76,11 @@ const sentences = [
     "If Lurco lent Bucco money, Bucco bought Flora.",
     [
       "posuit",
-      "posuisset",
-      "pōnet"
+      "ēmit"
     ],
     [
-      "ēmit",
-      "ēmisset",
-      "emet"
+      "perfect indicative",
+      "perfect indicative"
     ],
     "indicative past",
     "Perfect indicative + perfect indicative."
@@ -95,13 +91,11 @@ const sentences = [
     "If Priscus does not return soon, Bucco and Priscus will soon have no money.",
     [
       "reveniet",
-      "reveniat",
-      "revenīret"
+      "habēbunt"
     ],
     [
-      "habēbunt",
-      "habeant",
-      "habērent"
+      "future indicative",
+      "future indicative"
     ],
     "indicative future",
     "Future indicative + future indicative."
@@ -112,13 +106,11 @@ const sentences = [
     "If Bucco should give Afer the key, Afer would lock the door.",
     [
       "det",
-      "dabit",
-      "daret"
+      "claudat"
     ],
     [
-      "claudat",
-      "claudet",
-      "clauderet"
+      "present subjunctive",
+      "present subjunctive"
     ],
     "should/would",
     "Present subjunctive + present subjunctive. The possibility lies in the future."
@@ -129,13 +121,11 @@ const sentences = [
     "What would my father Priscus say about this if he knew everything?",
     [
       "dīceret",
-      "dīcat",
-      "dīxisset"
+      "scīret"
     ],
     [
-      "scīret",
-      "sciat",
-      "scīvisset"
+      "imperfect subjunctive",
+      "imperfect subjunctive"
     ],
     "were/would",
     "Imperfect subjunctive + imperfect subjunctive. The result comes first in this sentence."
@@ -146,13 +136,11 @@ const sentences = [
     "If Bucco had not bought Flora, Lurco would not have lent him money.",
     [
       "ēmisset",
-      "emeret",
-      "ēmit"
+      "posuisset"
     ],
     [
-      "posuisset",
-      "pōneret",
-      "posuit"
+      "pluperfect subjunctive",
+      "pluperfect subjunctive"
     ],
     "had/would have",
     "Pluperfect subjunctive + pluperfect subjunctive."
@@ -163,13 +151,11 @@ const sentences = [
     "If Priscus had not returned from Egypt, Bucco would not be afraid now.",
     [
       "revēnisset",
-      "revenīret",
-      "revēnit"
+      "timēret"
     ],
     [
-      "timēret",
-      "timuisset",
-      "timet"
+      "pluperfect subjunctive",
+      "imperfect subjunctive"
     ],
     "mixed conditions",
     "Pluperfect subjunctive + imperfect subjunctive. A past condition has a present result."
@@ -180,13 +166,11 @@ const sentences = [
     "If Priscus had not touched the door with his hand, he would not have knocked on it.",
     [
       "tetigisset",
-      "tangeret",
-      "tetigit"
+      "pepulisset"
     ],
     [
-      "pepulisset",
-      "pelleret",
-      "pepulit"
+      "pluperfect subjunctive",
+      "pluperfect subjunctive"
     ],
     "had/would have",
     "Pluperfect subjunctive + pluperfect subjunctive."
@@ -197,13 +181,11 @@ const sentences = [
     "You will not be afraid if Priscus does not enter the house.",
     [
       "timēbis",
-      "timeās",
-      "timērēs"
+      "intrābit"
     ],
     [
-      "intrābit",
-      "intret",
-      "intrāret"
+      "future indicative",
+      "future indicative"
     ],
     "indicative future",
     "Future indicative + future indicative. The result comes first."
@@ -214,22 +196,23 @@ const sentences = [
     "If you love me, why am I not free like Flora?",
     [
       "amās",
-      "amēs",
-      "amābās"
+      "sum"
     ],
     [
-      "sum",
-      "sim",
-      "eram"
+      "present indicative",
+      "present indicative"
     ],
     "indicative present",
     "Present indicative + present indicative."
   ]
 ];
+const analyses = ["present indicative", "imperfect indicative", "future indicative", "perfect indicative",
+  "pluperfect indicative", "future perfect indicative", "present subjunctive", "imperfect subjunctive",
+  "perfect subjunctive", "pluperfect subjunctive"];
 const el = id => document.getElementById(id);
 let round;
 let index;
-let matchedForms;
+let matchedAnalyses;
 let matchedLabels;
 let checked;
 
@@ -242,20 +225,30 @@ function shuffled(items) {
   return copy;
 }
 
-function fillMenu(id, choices) {
+function fillMenu(id, verb) {
   const menu = el(id);
-  menu.replaceChildren(new Option("Ēlige", ""));
-  for (const form of shuffled(choices)) menu.add(new Option(form, form));
+  const label = el(id + "Label");
+  label.lang = "la";
+  label.textContent = verb;
+  menu.replaceChildren(new Option("Choose tense and mood", ""));
+  for (const analysis of analyses) menu.add(new Option(analysis, analysis));
   menu.disabled = false;
 }
 
 function showSentence(focus) {
-  const [, latin, english, first, second] = round[index];
+  const [, latin, english, verbs] = round[index];
   el("progress").textContent = "Sentence " + (index + 1) + " / " + round.length;
-  el("sentence").textContent = latin;
+  const [before, between, after] = latin.split(/___ \([^)]*\)/);
+  const highlighted = verbs.map(verb => {
+    const strong = document.createElement("strong");
+    strong.textContent = verb;
+    return strong;
+  });
+  el("sentence").replaceChildren(before, highlighted[0], between, highlighted[1], after);
   el("meaning").textContent = english;
-  fillMenu("first", first);
-  fillMenu("second", second);
+  el("meaning").hidden = true;
+  fillMenu("first", verbs[0]);
+  fillMenu("second", verbs[1]);
   el("description").value = "";
   el("description").readOnly = false;
   el("feedback").textContent = "";
@@ -268,7 +261,7 @@ function showSentence(focus) {
 
 function start(focus) {
   round = shuffled(sentences);
-  index = matchedForms = matchedLabels = 0;
+  index = matchedAnalyses = matchedLabels = 0;
   el("exercise").hidden = false;
   el("results").hidden = true;
   showSentence(focus);
@@ -282,14 +275,15 @@ el("exercise").addEventListener("submit", event => {
   event.preventDefault();
   if (checked) return;
   checked = true;
-  const [scene, , , first, second, label, explanation] = round[index];
-  const firstRight = el("first").value === first[0];
-  const secondRight = el("second").value === second[0];
+  const [scene, , , verbs, expected, label, explanation] = round[index];
+  const firstRight = el("first").value === expected[0];
+  const secondRight = el("second").value === expected[1];
   const labelRight = normalize(el("description").value) === normalize(label);
-  matchedForms += Number(firstRight) + Number(secondRight);
+  matchedAnalyses += Number(firstRight) + Number(secondRight);
   matchedLabels += Number(labelRight);
-  el("feedback").textContent = "First blank: " + first[0] + (firstRight ? " ✓" : "") +
-    ". Second blank: " + second[0] + (secondRight ? " ✓" : "") +
+  el("meaning").hidden = false;
+  el("feedback").textContent = verbs[0] + " — " + expected[0] + (firstRight ? " ✓" : "") +
+    ". " + verbs[1] + " — " + expected[1] + (secondRight ? " ✓" : "") +
     ". Condition: " + label + (labelRight ? " ✓" : "") +
     ". " + explanation + " (" + scene + ")";
   el("first").disabled = el("second").disabled = el("description").readOnly = true;
@@ -308,7 +302,7 @@ el("next").addEventListener("click", () => {
   el("exercise").hidden = true;
   el("results").hidden = false;
   el("progress").textContent = "Practice complete";
-  el("summary").textContent = "Verb forms: " + matchedForms + " / " + (round.length * 2) +
+  el("summary").textContent = "Tense and mood: " + matchedAnalyses + " / " + (round.length * 2) +
     " · Condition labels: " + matchedLabels + " / " + round.length;
   el("summary").focus();
 });
