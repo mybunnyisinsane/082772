@@ -389,12 +389,31 @@ function selectedSetPool() {
 
 function canonicalMeaning(e) { return e.meanings[0]; }
 
+let remainingWords = [];
+let previousSelection = "";
+
 function newQuestion() {
   const filter=document.getElementById("posFilter").value;
   const pool=selectedSetPool().filter(v=>{ if(filter==="all")return true; if(v.category)return v.category===filter; return v.pos===filter; });
+  const selection = JSON.stringify(["scopeFilter","authorFilter","setFilter","posFilter"].map(id => document.getElementById(id).value));
+  if (selection !== previousSelection) {
+    remainingWords = [];
+    previousSelection = selection;
+  }
   if (!pool.length) { current=null; document.getElementById("shownForm").textContent="—"; const ctx=document.getElementById("contextLine"); ctx.textContent=""; ctx.hidden=true; document.getElementById("feedback").innerHTML="<span class=\"incorrect\">No words match these filters.</span>"; return; }
-  const weighted=[]; pool.forEach(v=>{for(let i=0;i<(v.weight||1);i++)weighted.push(v);});
-  current=choice(weighted);
+  if (!remainingWords.length) {
+    remainingWords = pool.slice();
+    for (let i = remainingWords.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [remainingWords[i], remainingWords[j]] = [remainingWords[j], remainingWords[i]];
+    }
+    const last = remainingWords.length - 1;
+    if (last > 0 && remainingWords[last] === current) {
+      const j = Math.floor(Math.random() * last);
+      [remainingWords[last], remainingWords[j]] = [remainingWords[j], remainingWords[last]];
+    }
+  }
+  current = remainingWords.pop();
   const forms=formsFor(current).filter(f=>normLatin(f)!==normLatin(current.lemma));
   current.shown=forms.length?choice(forms):current.lemma;
   document.getElementById("shownForm").textContent=current.shown;
