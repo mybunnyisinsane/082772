@@ -347,15 +347,36 @@ function selectedSetPool() {
 
 function canonicalMeaning(e) { return e.meanings[0]; }
 
+let remainingWords = [];
+let previousSelection = "";
+
 function newQuestion() {
   const filter=document.getElementById("posFilter").value;
   const pool=selectedSetPool().filter(v=>filter==="all" || v.pos===filter);
+  const selection = JSON.stringify([document.getElementById("themeFilter").value,
+    document.getElementById("setFilter").value, filter]);
+  if (selection !== previousSelection) {
+    remainingWords = [];
+    previousSelection = selection;
+  }
   if (!pool.length) {
     document.getElementById("shownForm").textContent="—";
     document.getElementById("feedback").innerHTML='<div class="small">Nulla verba his optionibus conveniunt. Aliud thema, vocabulary set, aut genus verbi elige.</div>';
     current=null; return;
   }
-  current=choice(pool);
+  if (!remainingWords.length) {
+    remainingWords = pool.slice();
+    for (let i = remainingWords.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [remainingWords[i], remainingWords[j]] = [remainingWords[j], remainingWords[i]];
+    }
+    const last = remainingWords.length - 1;
+    if (last > 0 && remainingWords[last] === current) {
+      const j = Math.floor(Math.random() * last);
+      [remainingWords[last], remainingWords[j]] = [remainingWords[j], remainingWords[last]];
+    }
+  }
+  current = remainingWords.pop();
   const forms=formsFor(current).filter(f=>normLatin(f)!==normLatin(current.lemma));
   const shown=forms.length ? choice(forms) : current.lemma;
   current.shown=shown;
